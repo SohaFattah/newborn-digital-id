@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الهوية الرقمية للمواليد - نظام أتمتة التسجيل والأمان البيومتري</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #114B38 0%, #0D3A2D 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #114B38 0%, #0D3A2D 50%, #00A651 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #114B38;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #114B38;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 20px;
+            background: #f9f9f9;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #114B38;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: #00A651;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #114B38;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .how-it-works-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .step {
+            background: #F0F8F5;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #00A651;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #114B38 0%, #00A651 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .step h3 {
+            color: #114B38;
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+
+        .step p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #F0F8F5 0%, #E8F5F1 100%);
+        }
+
+        .benefits-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .benefits-content h3 {
+            color: #114B38;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-icon {
+            width: 30px;
+            height: 30px;
+            background: #00A651;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .benefit-text {
+            color: #333;
+        }
+
+        .benefits-image {
+            text-align: center;
+            font-size: 120px;
+        }
+
+        /* Technology Stack */
+        .tech-stack {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .tech-stack-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .tech-item {
+            background: #F0F8F5;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            border-color: #00A651;
+            box-shadow: 0 5px 15px rgba(0, 166, 81, 0.2);
+        }
+
+        .tech-item strong {
+            color: #114B38;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #114B38 0%, #00A651 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: #0D3A2D;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-fingerprint"></i>
+                الهوية الرقمية للمواليد
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#how-it-works">كيفية العمل</a></li>
+                <li><a href="#benefits">الفوائد</a></li>
+                <li><a href="#cta">ابدأ الآن</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>الهوية الرقمية للمواليد</h1>
+            <p>نظام متكامل لأتمتة تسجيل المواليد مع الأمان البيومتري والتتبع الذكي</p>
+            <div class="hero-buttons">
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-play"></i> جرّب النموذج الأولي
+                </a>
+                <a href="#how-it-works" class="btn btn-secondary">
+                    <i class="fas fa-info-circle"></i> اعرف المزيد
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <h2 class="section-title">المميزات الرئيسية</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>الأمان البيومتري</h3>
+                    <p>هوية رقمية غير قابلة للتزوير مرتبطة ببصمة المولود من لحظة الولادة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>الأتمتة الفورية</h3>
+                    <p>إصدار شهادة الميلاد والإجراءات الحكومية آليًا في غضون دقائق</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>التتبع الذكي</h3>
+                    <p>نظام تتبع متقدم مع أساور ذكية لضمان سلامة المولود</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>منع التبديل</h3>
+                    <p>نظام أمان متقدم يضمن عدم حدوث أي تبديل للمواليد</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>التكامل مع أبشر</h3>
+                    <p>ربط مباشر وآمن مع منصة أبشر والجهات الحكومية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>تطبيق متكامل</h3>
+                    <p>واجهات سهلة الاستخدام للمستشفيات والموظفين الحكوميين</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="how-it-works-container">
+            <h2 class="section-title">كيفية العمل</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>تسجيل الدخول</h3>
+                    <p>موظف المستشفى يسجل الدخول إلى النظام ببيانات اعتماده</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>إدخال البيانات</h3>
+                    <p>إدخال بيانات الوالدين والمولود في النظام</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>التقاط البصمة</h3>
+                    <p>التقاط البصمة البيومترية للمولود باستخدام جهاز متخصص</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>ربط الأساور</h3>
+                    <p>ربط الأساور الذكية للمولود والأم</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>التأكيد والإرسال</h3>
+                    <p>تأكيد البيانات وإرسالها إلى النظام الحكومي</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <h3>الإشعار والتتبع</h3>
+                    <p>إشعار الوالدين بالنجاح وتتبع المولود في الوقت الفعلي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="benefits-container">
+            <div class="benefits-grid">
+                <div class="benefits-content">
+                    <h3>الفوائد الرئيسية</h3>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <strong>توفير الوقت:</strong> تقليل زمن التسجيل من أيام إلى دقائق
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <strong>الأمان المتقدم:</strong> هوية بيومترية غير قابلة للتزوير
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <strong>راحة البال:</strong> ضمان سلامة المولود ومنع التبديل
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <strong>توفير الموارد:</strong> تقليل الأعمال الإدارية اليدوية
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <strong>دعم رؤية 2030:</strong> تحول رقمي حكومي متقدم
+                        </div>
+                    </div>
+                </div>
+                <div class="benefits-image">
+                    👶🔐📱
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="tech-stack">
+        <div class="tech-stack-container">
+            <h2 class="section-title">المكونات التقنية</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <i class="fas fa-microchip" style="font-size: 32px; color: #00A651;"></i>
+                    <strong>أجهزة البصمة</strong>
+                    <p>أجهزة متخصصة عالية الدقة</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-bracelet" style="font-size: 32px; color: #00A651;"></i>
+                    <strong>الأساور الذكية</strong>
+                    <p>RFID/BLE Smart Wristbands</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-camera" style="font-size: 32px; color: #00A651;"></i>
+                    <strong>كاميرات التتبع</strong>
+                    <p>كاميرات IP متقدمة</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-cloud" style="font-size: 32px; color: #00A651;"></i>
+                    <strong>البنية السحابية</strong>
+                    <p>Cloud-Native Architecture</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-lock" style="font-size: 32px; color: #00A651;"></i>
+                    <strong>التشفير</strong>
+                    <p>AES-256 & TLS 1.2+</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-link" style="font-size: 32px; color: #00A651;"></i>
+                    <strong>التكامل</strong>
+                    <p>Absher API & Government APIs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
+        <div class="cta-container">
+            <h2>جاهز لتجربة النظام؟</h2>
+            <p>اضغط على الزر أدناه لتجربة النموذج الأولي التفاعلي</p>
+            <a href="index.html" class="btn btn-primary">
+                <i class="fas fa-play"></i> ابدأ الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="#features">المميزات</a>
+                <a href="#how-it-works">كيفية العمل</a>
+                <a href="#benefits">الفوائد</a>
+                <a href="DATA_FLOW.md">التوثيق</a>
+            </div>
+            <div class="footer-bottom">
+                <p>مشروع الهوية الرقمية للمواليد - هاكاثون أبشر 2025</p>
+                <p>© جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
